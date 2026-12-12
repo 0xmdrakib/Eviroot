@@ -104,16 +104,16 @@ export default function AuthPage() {
           <Link
             href="/"
             className="inline-flex"
-            aria-label="Agent Evidence Studio home"
+            aria-label="Eviroot home"
           >
             <Image
-              src="/brand/agent-evidence-logo.svg"
+              src="/brand/eviroot-logo-light.svg"
               alt=""
               aria-hidden="true"
-              width={220}
-              height={43}
+              width={128}
+              height={40}
               unoptimized
-              className="h-10 w-auto max-w-[220px] brightness-0 invert"
+              className="h-10 w-auto"
             />
           </Link>
           <span className="mt-12 grid h-14 w-14 place-items-center rounded-2xl bg-[#c8ff65] text-[var(--ink)]">

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import type { RunRecord } from '@aes/contracts';
+import type { RunRecord } from '@eviroot/contracts';
 import {
   createEncryptedBundle,
   decryptBundle,
   decryptBundleWithRecovery,
   sha256,
-} from '@aes/core';
+} from '@eviroot/core';
 
 const run: RunRecord = {
   id: 'run_crypto',

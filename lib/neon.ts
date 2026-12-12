@@ -1,9 +1,9 @@
 import { createClient, SupabaseAuthAdapter } from '@neondatabase/neon-js';
 import type {
-  AesReportV1,
+  PublicReportV1,
   EncryptedRunBundle,
   RunRecord,
-} from '@aes/contracts';
+} from '@eviroot/contracts';
 
 type WorkspaceRow = {
   id: string;
@@ -42,7 +42,7 @@ type PublishedReportRow = {
   title: string;
   object_digest: string;
   object_size: number;
-  report_json: AesReportV1;
+  report_json: PublicReportV1;
   created_at: string;
   revoked_at: string | null;
 };
@@ -223,6 +223,7 @@ export async function signInWithGoogle(returnTo = '/'): Promise<void> {
   if (result?.error) throw result.error;
 }
 
+// Keep the original sync keys during deploys so older tabs also sign out.
 const AUTH_SYNC_STORAGE_KEY = 'agent-evidence-auth-sync-v1';
 const AUTH_SYNC_EVENT = 'agent-evidence-auth-sync';
 
@@ -477,7 +478,7 @@ export async function downloadCloudBundle(version: {
 }
 
 export async function publishPublicReport(
-  report: AesReportV1,
+  report: PublicReportV1,
 ): Promise<string> {
   const neon = getNeon();
   if (!neon) throw new Error('Neon is not configured.');
@@ -506,7 +507,7 @@ export async function publishPublicReport(
   return report.reportId;
 }
 
-export async function readPublicReport(id: string): Promise<AesReportV1> {
+export async function readPublicReport(id: string): Promise<PublicReportV1> {
   const neon = getPublicNeon();
   if (!neon) throw new Error('Public report service is not configured.');
   const record = await neon
@@ -516,5 +517,5 @@ export async function readPublicReport(id: string): Promise<AesReportV1> {
     .single();
   if (record.error || !record.data || record.data.revoked_at)
     throw new Error('Report not found or revoked.');
-  return record.data.report_json as AesReportV1;
+  return record.data.report_json as PublicReportV1;
 }

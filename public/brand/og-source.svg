@@ -1,15 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#10231E"/>
-  <circle cx="1080" cy="-40" r="270" fill="#FF675B" opacity=".08"/>
-  <circle cx="40" cy="680" r="260" fill="#B8A4ED" opacity=".07"/>
-  <g transform="translate(88 92) scale(.72)">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Eviroot</title>
+  <desc id="description">A workspace for AI agent evidence, illustrated with a branching evidence graph.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#10231E"/>
+      <stop offset="1" stop-color="#0A1513"/>
+    </linearGradient>
+    <radialGradient id="field">
+      <stop stop-color="#334C3F" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#334C3F" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#DDE5D6" opacity=".24"/>
+    </pattern>
+    <linearGradient id="gridFade" x1="0" x2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".20" stop-color="white"/>
+      <stop offset=".83" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="gridMask" maskUnits="userSpaceOnUse" x="620" y="94" width="500" height="442">
+      <rect x="620" y="94" width="500" height="442" fill="url(#gridFade)"/>
+    </mask>
+    <linearGradient id="connections" x1="680" x2="1048" y1="315" y2="315" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF907E"/>
+      <stop offset=".48" stop-color="#D7B4A0"/>
+      <stop offset="1" stop-color="#8CA792"/>
+    </linearGradient>
+    <linearGradient id="node" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#2B4036"/>
+      <stop offset="1" stop-color="#13241E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <ellipse cx="875" cy="318" rx="460" ry="380" fill="url(#field)"/>
+  <rect x="33.5" y="33.5" width="1133" height="563" rx="22" fill="none" stroke="#CFDBC8" stroke-opacity=".19"/>
+  <path d="M86 89h1028M86 541h1028" stroke="#D5E0CF" stroke-opacity=".10"/>
+  <rect x="620" y="94" width="500" height="442" fill="url(#grid)" mask="url(#gridMask)"/>
+  <g transform="translate(91 162) scale(.28)">
     <path d="M0 0H82V28H34V152H82V180H0Z" fill="#FFF8ED"/>
     <path d="M224 0H142V28H190V152H142V180H224Z" fill="#FFF8ED"/>
     <rect x="91" y="69" width="42" height="42" rx="3" fill="#FF675B"/>
   </g>
-  <text x="88" y="314" fill="#FFF8ED" font-family="Inter, Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="-4">Agent Evidence</text>
-  <text x="94" y="373" fill="#FF675B" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="14">STUDIO</text>
-  <text x="92" y="462" fill="#B7C1BC" font-family="Inter, Arial, sans-serif" font-size="26">Record what agents did. Reconcile what they remember.</text>
-  <text x="92" y="502" fill="#B7C1BC" font-family="Inter, Arial, sans-serif" font-size="26">Verify what they claim.</text>
-  <rect x="92" y="548" width="128" height="5" rx="2.5" fill="#FF675B"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="84" y="327" fill="#FFF8ED" font-size="118" font-weight="700" letter-spacing="-6">Eviroot</text>
+    <text x="92" y="392" fill="#BFCCC1" font-size="29">The evidence workspace for AI agents.</text>
+  </g>
+  <g fill="none" stroke="url(#connections)" stroke-width="1.7">
+    <path d="M714 315H810C850 315 830 200 876 200H952"/>
+    <path d="M714 315H1028"/>
+    <path d="M714 315H810C850 315 830 430 876 430H952"/>
+  </g>
+  <g stroke="#C1D1C2" stroke-opacity=".34" fill="url(#node)">
+    <rect x="952" y="176" width="107" height="48" rx="12"/>
+    <rect x="1005" y="291" width="107" height="48" rx="12"/>
+    <rect x="952" y="406" width="107" height="48" rx="12"/>
+  </g>
+  <g stroke-linecap="round" fill="none">
+    <path d="M982 200h48m4 115h49m-101 115h48" stroke="#B4C7B7" stroke-opacity=".42" stroke-width="2"/>
+    <path d="M979 195v10m13-10v10m13-10v10m13-10v10" stroke="#DCE3D3" stroke-width="1.5"/>
+    <path d="M1043 308v14m0-7h13m0 0 6-6m-6 6 6 6" stroke="#DCE3D3" stroke-width="1.5"/>
+    <path d="m985 430 5 5 10-10" stroke="#DCE3D3" stroke-width="1.7"/>
+  </g>
+  <g fill="#C3D1C1">
+    <circle cx="901" cy="200" r="4"/>
+    <circle cx="939" cy="315" r="4"/>
+    <circle cx="901" cy="430" r="4"/>
+  </g>
+  <rect x="658.5" y="259.5" width="111" height="111" rx="27" fill="#0E1E19" stroke="#D0DECD" stroke-opacity=".25"/>
+  <rect x="675.5" y="276.5" width="77" height="77" rx="18" fill="url(#node)" stroke="#FF907E" stroke-opacity=".56"/>
+  <rect x="700" y="301" width="28" height="28" rx="5" fill="#FF7668"/>
+  <circle cx="714" cy="315" r="4" fill="#FFF8ED"/>
 </svg>

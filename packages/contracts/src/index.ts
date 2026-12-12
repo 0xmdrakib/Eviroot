@@ -135,7 +135,7 @@ export interface MergeResult {
   conflicts: MergeConflict[];
 }
 
-export interface AesReportV1 {
+export interface PublicReportV1 {
   format: 'aesreport/v1';
   reportId: string;
   runId: string;

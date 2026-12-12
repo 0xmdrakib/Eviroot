@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import { sha256 } from '@aes/core';
+import { sha256 } from '@eviroot/core';
 import { runHostedJury, type AiTokenUsage } from './hosted-jury.ts';
 import { getAiConfig, supportsWebSearch } from './ai-config.ts';
 import { discoverResearchSources } from './research-search.ts';

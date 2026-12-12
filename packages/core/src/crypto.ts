@@ -1,4 +1,4 @@
-import type { EncryptedRunBundle, RunRecord } from '@aes/contracts';
+import type { EncryptedRunBundle, RunRecord } from '@eviroot/contracts';
 import { sha256 } from './canonical.ts';
 
 const KDF_ITERATIONS = 310_000;

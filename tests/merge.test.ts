@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyConflictResolution, threeWayMerge } from '@aes/core';
+import { applyConflictResolution, threeWayMerge } from '@eviroot/core';
 
 describe('three-way memory merge', () => {
   it('auto-merges disjoint object changes', () => {

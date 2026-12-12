@@ -35,8 +35,10 @@ yarn-error.log*
 .env*
 !.env.example
 *.aesrun
+*.eviroot-run
 *.recovery.json
 .agent-evidence-studio/
+.eviroot/
 
 # deployment and generated files
 .vercel

@@ -5,8 +5,8 @@ import {
   RunStateSchema,
   type EncryptedRunBundle,
   type RunRecord,
-} from '@aes/contracts';
-import { decryptBundle } from '@aes/core';
+} from '@eviroot/contracts';
+import { decryptBundle } from '@eviroot/core';
 import {
   DEFAULT_ACCOUNT_LIMITS,
   getNeonSession,
@@ -92,7 +92,7 @@ export function validatePrivateBundle(value: unknown): EncryptedRunBundle {
     );
   const parsed = envelope.safeParse(value);
   if (!parsed.success)
-    throw new Error('Choose a valid encrypted .aesrun/v1 bundle.');
+    throw new Error('Choose a valid encrypted evidence bundle.');
   return parsed.data;
 }
 

@@ -1,6 +1,6 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createEncryptedBundle, decryptBundleWithRecovery } from '@aes/core';
-import type { EncryptedRunBundle, RunRecord } from '@aes/contracts';
+import { createEncryptedBundle, decryptBundleWithRecovery } from '@eviroot/core';
+import type { EncryptedRunBundle, RunRecord } from '@eviroot/contracts';
 
 const mocks = vi.hoisted(() => ({ session: vi.fn(), upload: vi.fn() }));
 vi.mock('../lib/neon', () => ({

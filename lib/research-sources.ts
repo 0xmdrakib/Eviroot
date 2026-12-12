@@ -84,7 +84,7 @@ async function download(
           accept: 'text/html, text/plain, application/xhtml+xml',
           'accept-encoding': 'identity',
           'user-agent':
-            'AgentEvidenceStudio/1.0 (bounded public-source reader)',
+            'Eviroot/1.0 (bounded public-source reader)',
         },
         lookup: (_host, _options, callback) =>
           callback(null, records[0].address, 4),

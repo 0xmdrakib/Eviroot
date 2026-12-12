@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { RunRecord } from '@aes/contracts';
+import type { RunRecord } from '@eviroot/contracts';
 vi.mock('../lib/neon', () => ({
   getNeonSession: vi.fn(),
   NeonSignInRequiredError: class extends Error {},

@@ -1,4 +1,4 @@
-import type { EvidenceEvent } from '@aes/contracts';
+import type { EvidenceEvent } from '@eviroot/contracts';
 
 export type GraphIssueKind =
   | 'orphan'

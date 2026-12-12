@@ -27,13 +27,13 @@ afterEach(() => {
 describe('hosted request boundary', () => {
   it('accepts the configured same-origin JSON request', () => {
     process.env.NEXT_PUBLIC_SITE_URL =
-      'https://agentevidence.rakibhq.xyz';
+      'https://eviroot.rakibhq.xyz';
     const request = new Request(
-      'https://agentevidence.rakibhq.xyz/api/runner',
+      'https://eviroot.rakibhq.xyz/api/runner',
       {
         method: 'POST',
         headers: {
-          origin: 'https://agentevidence.rakibhq.xyz',
+          origin: 'https://eviroot.rakibhq.xyz',
           'content-type': 'application/json',
           'sec-fetch-site': 'same-origin',
         },
@@ -45,7 +45,7 @@ describe('hosted request boundary', () => {
 
   it('rejects missing, untrusted, and cross-site origins', () => {
     process.env.NEXT_PUBLIC_SITE_URL =
-      'https://agentevidence.rakibhq.xyz';
+      'https://eviroot.rakibhq.xyz';
     expect(() =>
       assertTrustedOrigin(
         new Request('https://example.com/api/runner', { method: 'POST' }),
@@ -64,7 +64,7 @@ describe('hosted request boundary', () => {
         new Request('https://example.com/api/runner', {
           method: 'POST',
           headers: {
-            origin: 'https://agentevidence.rakibhq.xyz',
+            origin: 'https://eviroot.rakibhq.xyz',
             'sec-fetch-site': 'cross-site',
           },
         }),

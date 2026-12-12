@@ -10,7 +10,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import type { ProviderProfile, RunRecord } from '@aes/contracts';
+import type { ProviderProfile, RunRecord } from '@eviroot/contracts';
 import { RunnerClient } from '@/lib/runner-client';
 import { importPrivateBundle, openPrivateBundle } from '@/lib/private-bundles';
 import {

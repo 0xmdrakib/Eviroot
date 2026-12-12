@@ -1,4 +1,4 @@
-import type { MergeConflict, MergeResult } from '@aes/contracts';
+import type { MergeConflict, MergeResult } from '@eviroot/contracts';
 import { canonicalJson } from './canonical.ts';
 
 const MISSING = Symbol('missing');

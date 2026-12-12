@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="180" viewBox="0 0 576 180" role="img" aria-labelledby="title">
+  <title id="title">Eviroot</title>
+  <g transform="translate(0 20) scale(.78)">
+    <path d="M0 0H82V28H34V152H82V180H0Z" fill="#FFF8ED"/>
+    <path d="M224 0H142V28H190V152H142V180H224Z" fill="#FFF8ED"/>
+    <rect x="91" y="69" width="42" height="42" rx="3" fill="#FF675B"/>
+  </g>
+  <text x="210" y="125" fill="#FFF8ED" font-family="Inter, Arial, sans-serif" font-size="106" font-weight="700" letter-spacing="-4">Eviroot</text>
+</svg>

@@ -1,14 +1,14 @@
-# Agent Evidence Studio
+# Eviroot
 
 A browser-based workspace for replayable agent evidence, conflict-safe memory, and source-bound multi-agent research.
 
-**Live app:** https://agentevidence.rakibhq.xyz
+**Live app:** https://eviroot.rakibhq.xyz
 
 ---
 
 ## Overview
 
-Agent Evidence Studio helps you understand what an agent did, resolve competing memory changes, and review research against its sources.
+Eviroot helps you understand what an agent did, resolve competing memory changes, and review research against its sources.
 
 It brings three workflows into one workspace: **Flight Recorder**, **MemoryMerge**, and **Research Jury**. Browse the studio freely, then sign in with Google to save evidence to your account or start hosted research.
 

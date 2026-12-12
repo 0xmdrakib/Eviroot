@@ -1,5 +1,5 @@
-import type { JuryResult } from '@aes/contracts';
-import { JuryResultSchema } from '@aes/contracts';
+import type { JuryResult } from '@eviroot/contracts';
+import { JuryResultSchema } from '@eviroot/contracts';
 
 export const JURY_LIMITS = {
   maximumInvocations: 6,

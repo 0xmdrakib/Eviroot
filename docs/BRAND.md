@@ -1,16 +1,16 @@
-# Agent Evidence Studio brand
+# Eviroot brand
 
 The identity is wordmark-first. Use the standalone Proofmark only where the full logo does not fit, such as a favicon, compact navigation, or app icon.
 
 ## Assets
 
-- `public/brand/agent-evidence-logo.svg` — primary logo for light backgrounds.
-- `public/brand/agent-evidence-logo-light.svg` — primary logo for dark backgrounds.
+- `public/brand/eviroot-logo.svg` — primary logo for light backgrounds.
+- `public/brand/eviroot-logo-light.svg` — primary logo for dark backgrounds.
 - `public/brand/proofmark.svg` — compact mark for light backgrounds.
 - `public/brand/proofmark-light.svg` — compact mark for dark backgrounds.
 - `public/favicon.svg` — adaptive browser favicon.
 - `public/apple-touch-icon.png`, `public/icon-192.png`, and `public/icon-512.png` — platform icons.
-- `public/og.png` — social sharing image.
+- `public/og.png` — social sharing image rendered from `public/brand/og-source.svg`.
 
 ## Colors
 

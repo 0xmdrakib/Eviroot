@@ -100,7 +100,7 @@ export function ImportBundle() {
           className="min-h-11 rounded-xl bg-white"
         >
           <Upload />
-          {checking ? 'Checking account…' : 'Import .aesrun'}
+          {checking ? 'Checking account…' : 'Import evidence'}
         </Button>
         <DialogContent
           className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[24px] bg-[var(--paper)] [&_[data-slot=dialog-close]]:size-11 sm:max-w-md"
@@ -129,7 +129,7 @@ export function ImportBundle() {
             >
               <span className="min-w-0 max-w-full break-words [overflow-wrap:anywhere]">
                 <FileKey2 className="mx-auto mb-2" />
-                {file?.name ?? 'Choose .aesrun bundle'}
+                {file?.name ?? 'Choose an encrypted bundle'}
               </span>
             </button>
             <input
@@ -137,7 +137,7 @@ export function ImportBundle() {
               className="sr-only"
               aria-label="Encrypted evidence file"
               type="file"
-              accept=".aesrun,application/json"
+              accept=".eviroot-run,.aesrun,application/json"
               disabled={busy}
               onChange={(event) => {
                 setFile(event.target.files?.[0] ?? null);

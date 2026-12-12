@@ -1,10 +1,11 @@
 import type { MetadataRoute } from 'next';
+import { APP_DESCRIPTION, APP_NAME } from '@/lib/brand';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Agent Evidence Studio',
-    short_name: 'Agent Evidence',
-    description: 'Replayable agent evidence, conflict-safe memory, and source-bound research.',
+    name: APP_NAME,
+    short_name: APP_NAME,
+    description: APP_DESCRIPTION,
     start_url: '/',
     display: 'standalone',
     background_color: '#fffaf0',

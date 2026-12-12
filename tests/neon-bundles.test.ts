@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { EncryptedRunBundle, RunRecord } from '@aes/contracts';
+import type { EncryptedRunBundle, RunRecord } from '@eviroot/contracts';
 
 const state = vi.hoisted(() => ({
   owner: 'account-a' as string | null,

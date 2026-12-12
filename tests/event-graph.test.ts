@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { EvidenceEvent } from '@aes/contracts';
-import { analyzeEventGraph } from '@aes/core';
+import type { EvidenceEvent } from '@eviroot/contracts';
+import { analyzeEventGraph } from '@eviroot/core';
 
 const digest = (letter: string) => letter.repeat(64);
 const event = (eventId: string, parentIds: string[] = [], overrides: Partial<EvidenceEvent> = {}): EvidenceEvent => ({

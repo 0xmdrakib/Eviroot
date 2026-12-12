@@ -5,7 +5,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
-    'How Agent Evidence Studio handles identity, encrypted evidence, and usage data.',
+    'How Eviroot handles identity, encrypted evidence, and usage data.',
 };
 
 export default function PrivacyPage() {
@@ -13,12 +13,12 @@ export default function PrivacyPage() {
     <main className="mx-auto min-h-screen max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
       <Link href="/auth" className="inline-flex">
         <Image
-          src="/brand/agent-evidence-logo.svg"
-          alt="Agent Evidence Studio"
-          width={220}
-          height={43}
+          src="/brand/eviroot-logo.svg"
+          alt="Eviroot"
+          width={128}
+          height={40}
           unoptimized
-          className="h-10 w-auto max-w-[220px]"
+          className="h-10 w-auto"
         />
       </Link>
       <article className="paper mt-8 rounded-[28px] p-6 sm:p-10">
@@ -76,8 +76,13 @@ export default function PrivacyPage() {
             Private data remains associated with your account until it is
             removed or the service is discontinued, subject to operational
             backups and legal obligations. For privacy or deletion requests,
-            contact the repository owner through the project’s public GitHub
-            profile.
+            contact the repository owner through the{' '}
+            <a
+              href="https://github.com/0xmdrakib/Eviroot"
+              className="font-bold underline underline-offset-4"
+            >
+              Eviroot repository
+            </a>.
           </Section>
         </div>
         <div className="mt-9 flex gap-4 border-t pt-6 text-sm font-bold">

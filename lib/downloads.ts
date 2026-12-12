@@ -21,7 +21,7 @@ export async function readJsonFile(
     return JSON.parse(await file.text());
   } catch {
     throw new Error(
-      'The selected file is not valid JSON. Choose an encrypted .aesrun bundle.',
+      'The selected file is not valid JSON. Choose an encrypted evidence bundle.',
     );
   }
 }

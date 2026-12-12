@@ -2,7 +2,7 @@
 
 ## Deployment boundary
 
-Agent Evidence Studio is one administrator-hosted browser application. Vercel serves static assets and Node.js functions; Neon provides member authentication, Postgres metadata, row-level security, and immutable encrypted bundle versions. No member machine runs a service.
+Eviroot is one administrator-hosted browser application. Vercel serves static assets and Node.js functions; Neon provides member authentication, Postgres metadata, row-level security, and immutable encrypted bundle versions. No member machine runs a service.
 
 ## Hosted Research Jury
 

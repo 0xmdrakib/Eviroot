@@ -1,27 +1,13 @@
 # Neon and Vercel deployment
 
-Create new dedicated resources named for Agent Evidence Studio. Do not attach an unrelated Neon or Vercel project.
+Eviroot uses the Vercel project connected to `0xmdrakib/Eviroot` and its existing Neon database and Auth configuration.
 
 ## Neon
 
-1. Create a new Neon project.
-2. Apply the ordered SQL files in `neon/migrations/` to its production branch.
-3. Enable Neon Auth and the Data API.
-4. Record the Auth URL, Data API URL, JWKS URL, issuer, and pooled `DATABASE_URL`.
-5. Keep `bundle_versions` append-only: payloads are encrypted in the browser and stored as owner-scoped JSONB without update or delete grants.
+For a fresh environment, apply the ordered SQL files in `neon/migrations/`, enable Neon Auth and the Data API, and configure the Google provider. Keep the applied migration names and existing project, branch, and database identifiers during a rebrand. For a domain move, add the new hostname to Neon Auth's trusted domains and keep the current Google OAuth client and Neon callback.
 
 ## Vercel
 
-Create a new project from this repository and configure:
+Configure the existing Vercel project using the keys in `.env.example`, with `NEXT_PUBLIC_SITE_URL` set to `https://eviroot.rakibhq.xyz` in production.
 
-- `NEXT_PUBLIC_SITE_URL`
-- `NEXT_PUBLIC_NEON_AUTH_URL`
-- `NEXT_PUBLIC_NEON_DATA_API_URL`
-- `NEON_AUTH_JWKS_URL`
-- `NEON_AUTH_ISSUER`
-- `DATABASE_URL`
-- `OPENAI_API_KEY`
-
-Only the three `NEXT_PUBLIC_*` values may be exposed to browser bundles. All other values are server secrets.
-
-Deploy a preview, verify authentication and one encrypted workflow, then promote the exact validated source to production.
+Deploy from GitHub. Verify the new hostname, Google sign-in, and access to an existing encrypted bundle. Once the new hostname is ready, redirect the previous hostname while preserving links to published reports.

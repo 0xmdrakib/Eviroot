@@ -1,5 +1,7 @@
 # Evidence formats
 
+Eviroot exports encrypted runs as `.eviroot-run` and public reports as `.eviroot-report.json`. Previously exported `.aesrun` bundles remain importable. The version identifiers below stay stable so that stored records and existing share links continue to work.
+
 ## `aesrun/v1`
 
 Private encrypted JSON bundle. Top-level fields identify the workspace, run, creation time, KDF parameters, wrapped key, and encrypted compressed payload. It is safe to upload only after encryption succeeds; it is not a public report.

@@ -18,12 +18,14 @@ test('workspace is English-only and exposes the hosted primary flow', async ({ p
   await page.route('**/api/runner', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 'ready', mode: 'hosted', configured: true, model: 'gpt-5.6-sol' }) }));
   await page.goto('/'); await ready(page);
   await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveTitle('Eviroot');
+  await expect(page.getByRole('link', { name: 'Eviroot home' }).filter({ visible: true }).first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Login' }).filter({ visible: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'See, merge, and verify every agent decision.' })).toBeVisible();
   await expect(page.getByText(/Secure hosted execution works from any browser/)).toBeVisible();
   await expect(page.getByText('বাংলা')).toHaveCount(0);
   await expect(page.getByText(/Local runner required/i)).toHaveCount(0);
-  await expect(page.locator('img[src="/brand/agent-evidence-logo.svg"]').filter({ visible: true }).first()).toBeVisible();
+  await expect(page.locator('img[src="/brand/eviroot-logo.svg"]').filter({ visible: true }).first()).toBeVisible();
   await expect(page.getByRole('img', { name: /flight recorder/i })).toBeVisible();
 });
 
@@ -110,19 +112,21 @@ test('hosted member workflow covers Jury, replay, encryption, and merge', async 
   await page.getByRole('button', { name: 'Next event' }).click();
   await expect(page.getByText('Step 2 of 8')).toBeVisible();
 
-  const exportDirectory = join(tmpdir(), `aes-hosted-e2e-${process.pid}`);
+  const exportDirectory = join(tmpdir(), `eviroot-hosted-e2e-${process.pid}`);
   const downloads: import('@playwright/test').Download[] = [];
   page.on('download', (download) => downloads.push(download));
   await page.getByRole('button', { name: 'Export' }).click();
   await page.getByLabel('Passphrase (12+ characters)').fill('hosted-e2e-passphrase');
   await page.getByRole('button', { name: 'Download recovery kit and bundle' }).click();
   await expect.poll(() => downloads.length).toBe(2);
-  const bundle = downloads.find((download) => download.suggestedFilename().endsWith('.aesrun'))!;
+  const bundle = downloads.find((download) => download.suggestedFilename().endsWith('.eviroot-run'))!;
   const bundlePath = join(exportDirectory, bundle.suggestedFilename()); await bundle.saveAs(bundlePath);
   await page.getByRole('button', { name: 'Close' }).click();
 
   await page.getByRole('link', { name: 'Reports' }).first().click();
-  await page.getByRole('button', { name: 'Redaction preview' }).click(); await expect(page.getByText('aesreport/v1', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Redaction preview' }).click();
+  await expect(page.getByText('Redacted report', { exact: true })).toBeVisible();
+  await expect(page.getByText(/"format": "aesreport\/v1"/)).toBeVisible();
 
   await page.getByRole('link', { name: 'MemoryMerge' }).first().click();
   await page.getByLabel('Base').fill('{"status":"draft"}'); await page.getByLabel('Left').fill('{"status":"approved"}'); await page.getByLabel('Right').fill('{"status":"rejected"}');
@@ -135,7 +139,7 @@ test('hosted member workflow covers Jury, replay, encryption, and merge', async 
   await expect(page.getByText('10 MB member plan')).toBeVisible();
   await expect(page.getByText('Hosted Research Jury provider')).toHaveCount(0);
   await page.getByRole('link', { name: 'Flight Recorder' }).first().click();
-  await page.getByRole('button', { name: 'Import .aesrun' }).filter({ visible: true }).first().click();
+  await page.getByRole('button', { name: 'Import evidence' }).filter({ visible: true }).first().click();
   await expect(page).toHaveURL(/\/auth\?next=%2Frecorder$/);
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await rm(exportDirectory, { recursive: true, force: true });

@@ -46,4 +46,4 @@ export function AppShell({ children }: { children: ReactNode }) {
     </main>
   </div>;
 }
-function Brand() { return <Link href="/" className="inline-flex min-h-11 items-center" aria-label="Agent Evidence Studio home"><Image src="/brand/agent-evidence-logo.svg" alt="" aria-hidden="true" width={202} height={40} unoptimized className="h-8 w-auto max-w-[132px] sm:h-10 sm:max-w-[202px]" /></Link>; }
+function Brand() { return <Link href="/" className="inline-flex min-h-11 items-center" aria-label="Eviroot home"><Image src="/brand/eviroot-logo.svg" alt="" aria-hidden="true" width={128} height={40} unoptimized className="h-8 w-auto sm:h-10" /></Link>; }

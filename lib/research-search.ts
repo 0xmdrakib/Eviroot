@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { sha256 } from '@aes/core';
+import { sha256 } from '@eviroot/core';
 import { AI_LIMITS, AiRequestError } from './ai-policy.ts';
 import { providerOptions, searchProvider, type AiConfig } from './ai-config.ts';
 import { readBoundedText } from './bounded-body.ts';

@@ -2,7 +2,7 @@
 
 ## Bundle format
 
-`.aesrun` uses `aesrun/v1`:
+Encrypted run files (`.eviroot-run` and legacy `.aesrun`) use `aesrun/v1`:
 
 1. a random 256-bit workspace key encrypts gzip-compressed run JSON with AES-256-GCM;
 2. PBKDF2-SHA256 derives a wrapping key from the passphrase and a random salt;
@@ -13,7 +13,7 @@ Nonce reuse is rejected during bundle construction. Authentication failure, dige
 
 ## Recovery gate
 
-The export flow downloads the recovery kit before presenting encrypted cloud sync. The kit contains the workspace identifier and raw workspace key; it must be stored offline, separately from the `.aesrun` bundle. The passphrase is not stored in either file.
+The export flow downloads the recovery kit before presenting encrypted cloud sync. The kit contains the workspace identifier and raw workspace key; it must be stored offline, separately from the encrypted run bundle. The passphrase is not stored in either file.
 
 Recovery succeeds with either:
 

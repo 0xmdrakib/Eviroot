@@ -12,8 +12,8 @@ import {
   RadioTower,
 } from 'lucide-react';
 import Link from 'next/link';
-import type { EncryptedRunBundle } from '@aes/contracts';
-import { analyzeEventGraph } from '@aes/core';
+import type { EncryptedRunBundle } from '@eviroot/contracts';
+import { analyzeEventGraph } from '@eviroot/core';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -34,6 +34,8 @@ import {
   redirectToGoogleSignIn,
   uploadImmutableBundle,
 } from '@/lib/neon';
+
+const WORKSPACE_ID_KEY = 'eviroot.workspace-id';
 
 export function RunDetail({ id }: { id: string }) {
   const { runs, client, accountId, refreshCloud } = useStudio();
@@ -56,10 +58,12 @@ export function RunDetail({ id }: { id: string }) {
     setSelected(0);
   }, [accountId, id]);
   useEffect(() => {
-    const saved = localStorage.getItem('aes.workspace-id');
+    const saved =
+      localStorage.getItem(WORKSPACE_ID_KEY) ??
+      localStorage.getItem('aes.workspace-id');
     const value =
       saved && /^[0-9a-f-]{36}$/i.test(saved) ? saved : crypto.randomUUID();
-    localStorage.setItem('aes.workspace-id', value);
+    localStorage.setItem(WORKSPACE_ID_KEY, value);
     setWorkspaceId(value);
   }, []);
   const graph = useMemo(
@@ -84,7 +88,7 @@ export function RunDetail({ id }: { id: string }) {
     downloadJson(`${run.id}.recovery.json`, result.recoveryKit);
     setRecoveryConfirmed(true);
     setBundle(result.bundle);
-    downloadJson(`${run.id}.aesrun`, result.bundle);
+    downloadJson(`${run.id}.eviroot-run`, result.bundle);
   };
   const syncBundle = async () => {
     if (!bundle) return;
@@ -131,7 +135,7 @@ export function RunDetail({ id }: { id: string }) {
               />
               <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[24px] bg-[var(--paper)] [&_[data-slot=dialog-close]]:size-11">
                 <DialogHeader className="pr-9">
-                  <DialogTitle>Export private .aesrun</DialogTitle>
+                  <DialogTitle>Export private evidence</DialogTitle>
                   <DialogDescription>
                     A new workspace key encrypts this version. Downloading the
                     recovery kit is part of the export gate.

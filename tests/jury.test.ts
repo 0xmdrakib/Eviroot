@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { validateJuryResult } from '@aes/core';
+import { validateJuryResult } from '@eviroot/core';
 
 const source = { id: 'source_1', url: 'https://example.com/evidence', title: 'Primary evidence', publisher: 'Example', publishedAt: '2026-08-28T00:00:00.000Z', retrievedAt: '2026-08-29T00:00:00.000Z', contentDigest: 'a'.repeat(64), excerpt: 'Bounded source excerpt.' };
 const base = { question: 'Is the claim supported?', briefEn: 'The evidence supports the bounded claim.', sources: [source], claims: [{ id: 'claim_1', text: 'A bounded claim.', sourceIds: ['source_1'] }], counterevidence: [], verdicts: [{ claimId: 'claim_1', status: 'supported' as const, rationale: 'The cited primary source directly supports it.', sourceIds: ['source_1'] }], unresolvedQuestions: [] };

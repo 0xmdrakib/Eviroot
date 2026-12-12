@@ -1,4 +1,4 @@
-import type { AesReportV1, RunRecord } from '@aes/contracts';
+import type { PublicReportV1, RunRecord } from '@eviroot/contracts';
 import { createId } from './canonical.ts';
 
 const PRIVATE_FIELD = /(secret|token|password|credential|private.?key|authorization|cookie)/i;
@@ -17,7 +17,7 @@ export function redactPayload(value: unknown, path = '$', redactions: string[] =
   return output;
 }
 
-export function createPublicReport(run: RunRecord): AesReportV1 {
+export function createPublicReport(run: RunRecord): PublicReportV1 {
   if (!run.juryResult) throw new Error('Only completed Research Jury runs can produce a claim report.');
   const sourceById = new Map(run.juryResult.sources.map((source) => [source.id, source]));
   const verdictByClaim = new Map(run.juryResult.verdicts.map((verdict) => [verdict.claimId, verdict]));

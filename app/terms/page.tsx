@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'Terms for using Agent Evidence Studio.',
+  description: 'Terms for using Eviroot.',
 };
 
 export default function TermsPage() {
@@ -12,12 +12,12 @@ export default function TermsPage() {
     <main className="mx-auto min-h-screen max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
       <Link href="/auth" className="inline-flex">
         <Image
-          src="/brand/agent-evidence-logo.svg"
-          alt="Agent Evidence Studio"
-          width={220}
-          height={43}
+          src="/brand/eviroot-logo.svg"
+          alt="Eviroot"
+          width={128}
+          height={40}
           unoptimized
-          className="h-10 w-auto max-w-[220px]"
+          className="h-10 w-auto"
         />
       </Link>
       <article className="paper mt-8 rounded-[28px] p-6 sm:p-10">
@@ -27,7 +27,7 @@ export default function TermsPage() {
         <h1 className="display mt-3 text-4xl sm:text-5xl">Terms of Service</h1>
         <div className="mt-8 space-y-7 text-sm leading-7 text-[var(--muted-ink)]">
           <Section title="Service">
-            Agent Evidence Studio provides tools for recording agent evidence,
+            Eviroot provides tools for recording agent evidence,
             reconciling structured memory, and producing source-bound research.
             The service is provided without a guarantee that every result is
             accurate, complete, or continuously available.

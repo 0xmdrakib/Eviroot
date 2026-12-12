@@ -17,6 +17,8 @@ that package. Build only trusted repository code and patterns; review upstream
 fixes when available. The production dependency audit remains enabled without
 an advisory allowlist or severity reduction.
 
-Compatible patch releases of `fast-uri` and `source-map-js` are recorded in the
-lockfile. No authentication, database, framework version, or deployment settings
-are replaced for this dependency correction.
+The Eviroot release uses patched React and React Server Components (19.2.9),
+Vite (8.4.2), Vitest (4.1.12), Zod (4.6.7), and transitive versions of Better
+Auth, `fast-uri`, and Terser. The Neon SDK still uses its existing adapter and
+the same managed Auth endpoint. Let upstream dependencies take over the
+overrides once their published versions resolve to patched releases.

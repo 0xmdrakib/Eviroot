@@ -28,7 +28,7 @@ vi.mock('../lib/research-search.ts', () => ({
 import { hostedRunnerHandler } from '../lib/hosted-runner-handler';
 import { AiRequestError } from '../lib/ai-policy';
 
-const site = 'https://agentevidence.rakibhq.xyz';
+const site = 'https://eviroot.rakibhq.xyz';
 const input = {
   action: 'jury.run',
   question: 'Does the evidence support this claim?',

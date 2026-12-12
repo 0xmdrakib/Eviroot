@@ -4,14 +4,15 @@ import type {
   MergeConflict,
   ProviderProfile,
   RunRecord,
-} from '@aes/contracts';
+} from '@eviroot/contracts';
 import {
   applyConflictResolution,
   createEncryptedBundle,
   createId,
   sha256,
   threeWayMerge,
-} from '@aes/core';
+} from '@eviroot/core';
+import { PRODUCTION_SITE_URL } from './brand';
 import { getNeonSession, NeonSignInRequiredError } from './neon';
 
 type StoredConflict = {
@@ -85,7 +86,7 @@ export class RunnerClient {
             id: 'provider_hosted_ai',
             name: 'Hosted Research Jury',
             adapter: 'chat-completions',
-            baseUrl: 'https://agentevidence.rakibhq.xyz/api/runner',
+            baseUrl: new URL(this.baseUrl, PRODUCTION_SITE_URL).href,
             model: this.model,
             capabilities: {
               structuredOutput: true,
