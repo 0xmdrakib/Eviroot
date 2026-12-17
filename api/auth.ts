@@ -59,7 +59,11 @@ async function handle(req: Request) {
     return reply(user ? { ...user.profile, id: user.id } : null);
   }
   if (action === 'logout' && req.method === 'POST') {
-    assertTrustedOrigin(req);
+    try {
+      assertTrustedOrigin(req);
+    } catch {
+      return reply({ error: 'Request origin is not allowed.' }, 403);
+    }
     if (sessionKey(req))
       await database((db) =>
         db.query('delete from public.eviroot_sessions where digest=$1', [

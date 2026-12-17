@@ -86,6 +86,14 @@ it.each(['ok', 'bad-nonce', 'bad-audience', 'unverified'])(
         new Request(site, { headers: { cookie, 'x-eviroot-owner': owner } }),
       ),
     ).resolves.toEqual({ userId: owner });
+    const denied = await auth.fetch(
+      new Request(site + '/api/auth?action=logout', {
+        method: 'POST',
+        headers: { cookie, origin: 'https://example.org' },
+      }),
+    );
+    expect(denied.status).toBe(403);
+    expect(denied.headers.has('set-cookie')).toBe(false);
     const out = await auth.fetch(
       new Request(site + '/api/auth?action=logout', {
         method: 'POST',
