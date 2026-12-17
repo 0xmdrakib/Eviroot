@@ -1,13 +1,7 @@
-# Neon and Vercel deployment
+# Eviroot production
 
-Eviroot uses the Vercel project connected to `0xmdrakib/Eviroot` and its existing Neon database and Auth configuration.
+Use the Google web client with origin `https://eviroot.rakibhq.xyz` and redirect URI `https://eviroot.rakibhq.xyz/api/auth?action=callback`. Set the server-only Google client ID and secret in Vercel Production. The public site URL must match the origin exactly.
 
-## Neon
+Apply the ordered migrations in neon/migrations to the existing Neon Postgres project. The database connection needs permission to set the authenticated role. Historical migrations use the original Neon roles and auth schema. The application uses server-side SQL, Google OpenID Connect, and revocable seven-day sessions. No browser database credentials are required.
 
-For a fresh environment, apply the ordered SQL files in `neon/migrations/`, enable Neon Auth and the Data API, and configure the Google provider. Keep the applied migration names and existing project, branch, and database identifiers during a rebrand. For a domain move, add the new hostname to Neon Auth's trusted domains and keep the current Google OAuth client and Neon callback.
-
-## Vercel
-
-Configure the existing Vercel project using the keys in `.env.example`, with `NEXT_PUBLIC_SITE_URL` set to `https://eviroot.rakibhq.xyz` in production.
-
-Deploy from GitHub. Verify the new hostname, Google sign-in, and access to an existing encrypted bundle. Once the new hostname is ready, redirect the previous hostname while preserving links to published reports.
+Deploy main through GitHub. Verify Google login, account storage, research allowance and logout before retiring a previous client.

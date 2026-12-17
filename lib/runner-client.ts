@@ -13,7 +13,7 @@ import {
   threeWayMerge,
 } from '@eviroot/core';
 import { PRODUCTION_SITE_URL } from './brand';
-import { getNeonSession, NeonSignInRequiredError } from './neon';
+import { getAccountSession, SignInRequiredError } from './account';
 
 type StoredConflict = {
   id: string;
@@ -45,7 +45,7 @@ export class RunnerClient {
   }
 
   rememberRun(run: RunRecord, ownerId: string) {
-    if (this.ownerId !== ownerId) throw new NeonSignInRequiredError();
+    if (this.ownerId !== ownerId) throw new SignInRequiredError();
     this.runs = [run, ...this.runs.filter((item) => item.id !== run.id)];
   }
 
@@ -108,14 +108,14 @@ export class RunnerClient {
       process.env.NODE_ENV !== 'production' &&
       process.env.NEXT_PUBLIC_E2E_MODE === '1';
     const requestOwner = this.ownerId;
-    const session = e2eBypass ? null : await getNeonSession();
+    const session = e2eBypass ? null : await getAccountSession();
     if (session && session.userId !== requestOwner)
-      throw new NeonSignInRequiredError();
-    const accessToken = session?.accessToken ?? 'e2e-test-token';
+      throw new SignInRequiredError();
+
     const response = await fetch(this.baseUrl, {
       method: 'POST',
       headers: {
-        authorization: `Bearer ${accessToken}`,
+        'x-eviroot-owner':session?.userId??'',
         'content-type': 'application/json',
       },
       body: JSON.stringify({
@@ -126,10 +126,10 @@ export class RunnerClient {
       }),
     });
     const data = (await response.json()) as { run?: RunRecord; error?: string };
-    if (response.status === 401) throw new NeonSignInRequiredError();
+    if (response.status === 401) throw new SignInRequiredError();
     if (!response.ok || !data.run)
       throw new Error(data.error ?? 'Hosted Research Jury failed.');
-    if (this.ownerId !== requestOwner) throw new NeonSignInRequiredError();
+    if (this.ownerId !== requestOwner) throw new SignInRequiredError();
     this.runs = [
       data.run,
       ...this.runs.filter((item) => item.id !== data.run!.id),

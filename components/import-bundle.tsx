@@ -14,10 +14,10 @@ import { Label } from '@/components/ui/label';
 import { readJsonFile } from '@/lib/downloads';
 import {
   DEFAULT_ACCOUNT_LIMITS,
-  getNeonSession,
-  isNeonSignInRequiredError,
+  getAccountSession,
+  isSignInRequiredError,
   redirectToGoogleSignIn,
-} from '@/lib/neon';
+} from '@/lib/account';
 import { useStudio } from './studio-provider';
 
 export function ImportBundle() {
@@ -38,7 +38,7 @@ export function ImportBundle() {
     setNotice('');
   }, [accountId]);
   const fail = (caught: unknown) => {
-    if (isNeonSignInRequiredError(caught)) redirectToGoogleSignIn();
+    if (isSignInRequiredError(caught)) redirectToGoogleSignIn();
     else
       setError(
         caught instanceof Error
@@ -51,7 +51,7 @@ export function ImportBundle() {
     setError('');
     setNotice('');
     try {
-      await getNeonSession();
+      await getAccountSession();
       setOpen(true);
     } catch (caught) {
       fail(caught);
@@ -73,7 +73,7 @@ export function ImportBundle() {
     setBusy(true);
     setError('');
     try {
-      await getNeonSession();
+      await getAccountSession();
       const value = await readJsonFile(
         file,
         DEFAULT_ACCOUNT_LIMITS.bundleBytes,

@@ -13,7 +13,7 @@ import {
 import {
   assertJsonRequest,
   assertTrustedOrigin,
-  verifyNeonUser,
+  verifyUser,
 } from './server-auth.ts';
 import {
   finishHostedRun,
@@ -50,7 +50,7 @@ export const hostedRunnerHandler = {
     try {
       if (request.method === 'GET') {
         if (new URL(request.url).searchParams.get('usage') === '1') {
-          const { userId } = await verifyNeonUser(request);
+          const { userId } = await verifyUser(request);
           return json({ usage: await getHostedUsage(userId) });
         }
         let configured = false;
@@ -60,8 +60,8 @@ export const hostedRunnerHandler = {
           const config = getAiConfig();
           configured = Boolean(
             process.env.DATABASE_URL &&
-            process.env.NEON_AUTH_JWKS_URL &&
-            process.env.NEON_AUTH_ISSUER,
+            process.env.GOOGLE_CLIENT_ID &&
+            process.env.GOOGLE_CLIENT_SECRET,
           );
           model = config.model;
           webSearch = supportsWebSearch(config);
@@ -84,7 +84,7 @@ export const hostedRunnerHandler = {
         return json({ error: 'Method not allowed.' }, 405);
       assertTrustedOrigin(request);
       assertJsonRequest(request);
-      const { userId } = await verifyNeonUser(request);
+      const { userId } = await verifyUser(request);
       const signal = AbortSignal.any([
         request.signal,
         AbortSignal.timeout(AI_LIMITS.runTimeoutMs),

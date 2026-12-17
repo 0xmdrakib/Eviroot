@@ -9,12 +9,12 @@ import {
   type AllowanceState,
 } from '@/lib/ai-allowance';
 import {
-  getCurrentNeonUser,
-  getNeonSession,
-  isNeonSignInRequiredError,
+  getCurrentUser,
+  getAccountSession,
+  isSignInRequiredError,
   redirectToGoogleSignIn,
-  subscribeToNeonSignOut,
-} from '@/lib/neon';
+  subscribeToSignOut,
+} from '@/lib/account';
 
 export function AiAllowance({ refreshKey = 0 }: { refreshKey?: number }) {
   const [state, setState] = useState<AllowanceState>({ status: 'loading' });
@@ -42,20 +42,20 @@ export function AiAllowance({ refreshKey = 0 }: { refreshKey?: number }) {
       let phase = 'account';
       let httpStatus: number | undefined;
       try {
-        const user = await getCurrentNeonUser();
+        const user = await getCurrentUser();
         if (!current()) return;
         if (!user) {
           setState({ status: 'signed-out' });
           return;
         }
         phase = 'session';
-        const { accessToken, userId } = await getNeonSession();
+        const { userId } = await getAccountSession();
         if (!current()) return;
         if (userId !== user.id) throw new Error('Account changed.');
         phase = 'usage-request';
         const response = await fetch('/api/runner?usage=1', {
           cache: 'no-store',
-          headers: { authorization: `Bearer ${accessToken}` },
+          headers: { 'x-eviroot-owner':userId },
           signal,
         });
         httpStatus = response.status;
@@ -94,7 +94,7 @@ export function AiAllowance({ refreshKey = 0 }: { refreshKey?: number }) {
             httpStatus,
           });
           setState({
-            status: isNeonSignInRequiredError(error) ? 'expired' : 'error',
+            status: isSignInRequiredError(error) ? 'expired' : 'error',
           });
         }
       }
@@ -107,7 +107,7 @@ export function AiAllowance({ refreshKey = 0 }: { refreshKey?: number }) {
       )
         void load();
     };
-    const unsubscribe = subscribeToNeonSignOut(() => {
+    const unsubscribe = subscribeToSignOut(() => {
       sequence++;
       controller?.abort();
       clearTimeout(resetTimer);

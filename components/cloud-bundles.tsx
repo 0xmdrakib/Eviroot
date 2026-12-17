@@ -16,10 +16,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
   getGoogleSignInHref,
-  isNeonSignInRequiredError,
+  isSignInRequiredError,
   redirectToGoogleSignIn,
   type CloudBundleVersion,
-} from '@/lib/neon';
+} from '@/lib/account';
 import { useStudio } from './studio-provider';
 
 export function CloudBundles() {
@@ -59,7 +59,7 @@ export function CloudBundles() {
       setPassphrase('');
       router.push(`/recorder/${encodeURIComponent(run.id)}`);
     } catch (caught) {
-      if (isNeonSignInRequiredError(caught)) redirectToGoogleSignIn();
+      if (isSignInRequiredError(caught)) redirectToGoogleSignIn();
       else
         setError(
           caught instanceof Error

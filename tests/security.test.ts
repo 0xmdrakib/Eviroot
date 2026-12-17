@@ -4,11 +4,10 @@ import { assertJsonRequest, assertTrustedOrigin } from '../lib/server-auth.ts';
 import {
   DEFAULT_ACCOUNT_LIMITS,
   getGoogleSignInHref,
-  isNeonSignInRequiredError,
-  NeonSignInRequiredError,
-  normalizeNeonUser,
-  subscribeToNeonSignOut,
-} from '../lib/neon.ts';
+  isSignInRequiredError,
+  SignInRequiredError,
+  subscribeToSignOut,
+} from '../lib/account.ts';
 
 const originalSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 const vercelConfig = JSON.parse(
@@ -99,27 +98,9 @@ describe('hosted request boundary', () => {
     expect(getGoogleSignInHref('https://evil.example')).toBe(
       '/auth?next=%2F',
     );
-    expect(isNeonSignInRequiredError(new NeonSignInRequiredError())).toBe(
+    expect(isSignInRequiredError(new SignInRequiredError())).toBe(
       true,
     );
-  });
-
-  it('maps the Better Auth Google name and profile image fields', () => {
-    expect(
-      normalizeNeonUser({
-        id: 'user_1',
-        email: 'member@example.com',
-        user_metadata: {
-          displayName: 'Member Name',
-          profileImageUrl: 'https://images.example/avatar.png',
-        },
-      }),
-    ).toEqual({
-      id: 'user_1',
-      email: 'member@example.com',
-      name: 'Member Name',
-      avatarUrl: 'https://images.example/avatar.png',
-    });
   });
 
   it('allows the exact Google profile-image host in the CSP', () => {
@@ -141,7 +122,7 @@ describe('hosted request boundary', () => {
       removeEventListener,
     });
     const onSignedOut = vi.fn();
-    const unsubscribe = subscribeToNeonSignOut(onSignedOut);
+    const unsubscribe = subscribeToSignOut(onSignedOut);
 
     listeners.get('storage')?.({
       key: 'agent-evidence-auth-sync-v1',

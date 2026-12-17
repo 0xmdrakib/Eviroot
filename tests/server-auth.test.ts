@@ -1,78 +1,50 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { exportJWK, generateKeyPair, SignJWT } from 'jose';
-import { verifyNeonUser } from '../lib/server-auth';
-
+import { afterEach, expect, it, vi } from 'vitest';
+import auth, { safeNext } from '../api/auth';
+import { verifyUser } from '../lib/server-auth';
+import { cookie } from '../lib/google-session';
+const site = 'https://eviroot.rakibhq.xyz';
 afterEach(() => {
-  vi.unstubAllGlobals();
   vi.unstubAllEnvs();
-  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
-
-describe('member JWT verification for usage reads', () => {
-  it('requires the exact signed member issuer and never logs the token or member identity', async () => {
-    const origin = 'https://member-auth.example';
-    const { publicKey, privateKey } = await generateKeyPair('RS256');
-    const key = {
-      ...(await exportJWK(publicKey)),
-      kid: 'test-member-key',
-      alg: 'RS256',
-      use: 'sig',
-    };
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => Response.json({ keys: [key] })),
-    );
-    vi.stubEnv('NEON_AUTH_JWKS_URL', origin + '/jwks');
-    vi.stubEnv('NEON_AUTH_ISSUER', origin + '/neondb/auth');
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-    const token = await new SignJWT({})
-      .setProtectedHeader({ alg: 'RS256', kid: key.kid })
-      .setSubject('private-member-id')
-      .setIssuer(origin)
-      .setIssuedAt()
-      .setExpirationTime('5m')
-      .sign(privateKey);
-    const request = new Request('https://app.example/api/runner?usage=1', {
-      headers: { authorization: `Bearer ${token}` },
-    });
-    // Anonymous-token or base URLs cannot substitute for the member's issuer.
-    await expect(verifyNeonUser(request)).rejects.toMatchObject({
-      status: 401,
-    });
-    expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining('"issuerForm":"origin-only"'),
-    );
-    expect(JSON.stringify(warn.mock.calls)).not.toContain(token);
-    expect(JSON.stringify(warn.mock.calls)).not.toContain('private-member-id');
-
-    vi.stubEnv('NEON_AUTH_ISSUER', origin);
-    await expect(verifyNeonUser(request)).resolves.toEqual({
-      userId: 'private-member-id',
-      token,
-    });
-    // Even a trusted signing key does not make a different issuer acceptable.
-    const otherToken = await new SignJWT({})
-      .setProtectedHeader({ alg: 'RS256', kid: key.kid })
-      .setSubject('private-member-id')
-      .setIssuer('https://other.example')
-      .setIssuedAt()
-      .setExpirationTime('5m')
-      .sign(privateKey);
-    await expect(
-      verifyNeonUser(
-        new Request(request.url, {
-          headers: { authorization: `Bearer ${otherToken}` },
-        }),
-      ),
-    ).rejects.toMatchObject({ status: 401 });
-  });
-
-  it('requires sign-in before retrieving verification keys', async () => {
-    const fetcher = vi.fn();
-    vi.stubGlobal('fetch', fetcher);
-    await expect(
-      verifyNeonUser(new Request('https://app.example/api/runner?usage=1')),
-    ).rejects.toMatchObject({ status: 401 });
-    expect(fetcher).not.toHaveBeenCalled();
-  });
+it('rejects a bearer token without a server session', async () => {
+  await expect(
+    verifyUser(
+      new Request(site, { headers: { authorization: 'Bearer old-token' } }),
+    ),
+  ).rejects.toMatchObject({ status: 401 });
+});
+it.each([
+  '//evil.example',
+  '/\\evil.example',
+  '/x/..//evil.example',
+  'https://evil.example',
+  '/api/auth',
+])('blocks redirect %s', (s) => expect(safeNext(s)).toBe('/'));
+it('binds PKCE to a temporary host cookie and declines a mismatched state before exchanging the code', async () => {
+  vi.stubEnv('NEXT_PUBLIC_SITE_URL', site);
+  vi.stubEnv('GOOGLE_CLIENT_ID', 'fixture');
+  vi.stubEnv('GOOGLE_CLIENT_SECRET', 'fixture-key');
+  const r = await auth.fetch(
+    new Request(site + '/api/auth?action=login&next=%2Fsettings'),
+  );
+  const url = new URL(r.headers.get('location')!);
+  expect(url.origin).toBe('https://accounts.google.com');
+  expect(url.searchParams.get('redirect_uri')).toBe(
+    site + '/api/auth?action=callback',
+  );
+  expect(url.searchParams.get('code_challenge_method')).toBe('S256');
+  expect(url.searchParams.get('nonce')).toBeTruthy();
+  const c = r.headers.get('set-cookie')!;
+  expect(c).toContain('Secure; HttpOnly; SameSite=Lax');
+  const req = new Request(
+    site + '/api/auth?action=callback&state=wrong&code=test',
+    { headers: { cookie: c.split(';')[0] } },
+  );
+  expect(cookie(req, 'flow')).toContain('.');
+  vi.stubGlobal('fetch', vi.fn());
+  expect((await auth.fetch(req)).headers.get('location')).toBe(
+    site + '/auth?error=google',
+  );
+  expect(fetch).not.toHaveBeenCalled();
 });

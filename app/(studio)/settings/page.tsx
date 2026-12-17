@@ -9,11 +9,10 @@ import { AiAllowance } from '@/components/ai-allowance';
 import {
   DEFAULT_ACCOUNT_LIMITS,
   getAccountUsage,
-  getCurrentNeonUser,
-  getNeon,
-  signOutFromNeon,
-  subscribeToNeonSignOut,
-} from '@/lib/neon';
+  getCurrentUser,
+  signOutAccount,
+  subscribeToSignOut,
+} from '@/lib/account';
 
 export default function SettingsPage() {
   return (
@@ -30,30 +29,30 @@ export default function SettingsPage() {
 }
 
 function AccountSection() {
-  const configured = Boolean(getNeon());
+
   const [user, setUser] =
-    useState<Awaited<ReturnType<typeof getCurrentNeonUser>>>(null);
+    useState<Awaited<ReturnType<typeof getCurrentUser>>>(null);
   const [usage, setUsage] = useState<Awaited<
     ReturnType<typeof getAccountUsage>
   > | null>(null);
-  const [loading, setLoading] = useState(configured);
+  const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
   const [signOutError, setSignOutError] = useState('');
 
   useEffect(() => {
-    if (!configured) return;
-    void getCurrentNeonUser()
+
+    void getCurrentUser()
       .then(async (currentUser) => {
         setUser(currentUser);
         setUsage(currentUser ? await getAccountUsage() : null);
       })
       .catch(() => undefined)
       .finally(() => setLoading(false));
-  }, [configured]);
+  }, []);
 
   useEffect(
     () =>
-      subscribeToNeonSignOut(() => {
+      subscribeToSignOut(() => {
         setUser(null);
         setUsage(null);
         setLoading(false);
@@ -71,7 +70,7 @@ function AccountSection() {
     setSigningOut(true);
     setSignOutError('');
     try {
-      await signOutFromNeon();
+      await signOutAccount();
       setUser(null);
       setUsage(null);
       window.location.replace('/');
@@ -110,16 +109,14 @@ function AccountSection() {
             >
               {user
                 ? 'Signed in'
-                : configured
-                  ? 'Login to save'
-                  : 'Unavailable'}
+                : 'Login to save'}
             </span>
           </div>
           <p className="mt-5 max-w-2xl text-sm leading-6 text-[var(--muted-ink)]">
             Browse the studio without an account. Login is required only when
             an action uses hosted execution, cloud storage, or publishing.
           </p>
-          {configured && user && (
+          {user && (
             <Button
               variant="outline"
               className="mt-5 min-h-11 rounded-xl bg-white"
@@ -136,7 +133,7 @@ function AccountSection() {
               {signOutError}
             </output>
           )}
-          {configured && !loading && !user && (
+          {!loading && !user && (
             <Button
               nativeButton={false}
               render={<Link href="/auth?next=/settings" />}

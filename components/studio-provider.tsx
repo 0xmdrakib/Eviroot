@@ -15,17 +15,16 @@ import { RunnerClient } from '@/lib/runner-client';
 import { importPrivateBundle, openPrivateBundle } from '@/lib/private-bundles';
 import {
   downloadCloudBundle,
-  getCurrentNeonUser,
-  getNeon,
-  getNeonSession,
-  isNeonSignInRequiredError,
+  getCurrentUser,
+  getAccountSession,
+  isSignInRequiredError,
   listCloudBundles,
-  NeonSignInRequiredError,
+  SignInRequiredError,
   redirectToGoogleSignIn,
-  requireSameNeonAccount,
-  subscribeToNeonSignOut,
+  requireSameAccount,
+  subscribeToSignOut,
   type CloudBundleVersion,
-} from '@/lib/neon';
+} from '@/lib/account';
 
 interface StudioState {
   runnerOnline: boolean;
@@ -95,7 +94,7 @@ export function StudioProvider({ children }: { children: ReactNode }) {
     let revision = 0;
     const check = () => {
       const request = ++revision;
-      void getCurrentNeonUser()
+      void getCurrentUser()
         .then((user) => {
           if (active && request === revision) changeAccount(user?.id ?? null);
         })
@@ -104,8 +103,7 @@ export function StudioProvider({ children }: { children: ReactNode }) {
         });
     };
     check();
-    const listener = getNeon()?.auth.onAuthStateChange?.(() => check()) as any;
-    const stop = subscribeToNeonSignOut(() => {
+    const stop = subscribeToSignOut(() => {
       revision++;
       changeAccount(null);
     });
@@ -114,9 +112,6 @@ export function StudioProvider({ children }: { children: ReactNode }) {
       active = false;
       stop();
       window.removeEventListener('focus', check);
-      listener?.data?.subscription?.unsubscribe?.();
-      listener?.subscription?.unsubscribe?.();
-      listener?.unsubscribe?.();
     };
   }, [changeAccount]);
   const refresh = useCallback(async () => {
@@ -157,7 +152,7 @@ export function StudioProvider({ children }: { children: ReactNode }) {
       if (request === cloudRequest.current && owner.current === id) {
         setCloudBundles([]);
         setCloudError(
-          isNeonSignInRequiredError(caught)
+          isSignInRequiredError(caught)
             ? 'Sign in again to load saved evidence.'
             : 'Saved evidence could not be loaded. Please retry.',
         );
@@ -173,7 +168,7 @@ export function StudioProvider({ children }: { children: ReactNode }) {
     void refreshCloud();
   }, [accountId, refreshCloud]);
   const remember = (run: RunRecord, id: string) => {
-    if (owner.current !== id) throw new NeonSignInRequiredError();
+    if (owner.current !== id) throw new SignInRequiredError();
     client.rememberRun(run, id);
     setRuns((current) => [
       run,
@@ -193,7 +188,7 @@ export function StudioProvider({ children }: { children: ReactNode }) {
       await refresh();
       return run;
     } catch (caught) {
-      if (isNeonSignInRequiredError(caught)) redirectToGoogleSignIn();
+      if (isSignInRequiredError(caught)) redirectToGoogleSignIn();
       else setError(caught instanceof Error ? caught.message : String(caught));
       throw caught;
     }
@@ -208,7 +203,7 @@ export function StudioProvider({ children }: { children: ReactNode }) {
     version: CloudBundleVersion,
     passphrase: string,
   ) => {
-    const { userId } = await getNeonSession();
+    const { userId } = await getAccountSession();
     const bundle = await downloadCloudBundle(version);
     if (
       bundle.runId !== version.run_id ||
@@ -216,7 +211,7 @@ export function StudioProvider({ children }: { children: ReactNode }) {
     )
       throw new Error('The saved version does not match its account record.');
     const run = await openPrivateBundle(bundle, passphrase, userId);
-    await requireSameNeonAccount(userId);
+    await requireSameAccount(userId);
     return remember(run, userId);
   };
   return (

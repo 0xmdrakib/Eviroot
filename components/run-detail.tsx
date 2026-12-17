@@ -30,10 +30,10 @@ import { StateBadge } from './state-badge';
 import { useStudio } from './studio-provider';
 import { downloadJson } from '@/lib/downloads';
 import {
-  isNeonSignInRequiredError,
+  isSignInRequiredError,
   redirectToGoogleSignIn,
   uploadImmutableBundle,
-} from '@/lib/neon';
+} from '@/lib/account';
 
 const WORKSPACE_ID_KEY = 'eviroot.workspace-id';
 
@@ -101,7 +101,7 @@ export function RunDetail({ id }: { id: string }) {
       await refreshCloud();
     } catch (error) {
       setSyncState('idle');
-      if (isNeonSignInRequiredError(error)) redirectToGoogleSignIn();
+      if (isSignInRequiredError(error)) redirectToGoogleSignIn();
       else throw error;
     }
   };

@@ -10,7 +10,7 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock('../lib/server-auth.ts', async (loadOriginal) => ({
   ...(await loadOriginal<typeof import('../lib/server-auth.ts')>()),
-  verifyNeonUser: mocks.verify,
+  verifyUser: mocks.verify,
 }));
 vi.mock('../lib/hosted-usage.ts', () => ({
   reserveHostedRun: mocks.reserve,
@@ -289,8 +289,8 @@ describe('research API authorization and dispatch', () => {
     async (baseUrl) => {
       vi.stubEnv('AI_BASE_URL', baseUrl);
       vi.stubEnv('DATABASE_URL', 'test-db');
-      vi.stubEnv('NEON_AUTH_JWKS_URL', 'https://auth.example/jwks');
-      vi.stubEnv('NEON_AUTH_ISSUER', 'https://auth.example');
+      vi.stubEnv('GOOGLE_CLIENT_ID', 'https://auth.example/jwks');
+      vi.stubEnv('GOOGLE_CLIENT_SECRET', 'https://auth.example');
       const response = await hostedRunnerHandler.fetch(
         new Request(site + '/api/runner'),
       );

@@ -4,10 +4,16 @@ import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
-  await page.route('https://auth.fixture.neon.tech/**', (route) => route.fulfill({
+  await page.route('**/api/auth?action=session', (route) => route.fulfill({
     status: 200, contentType: 'application/json', body: 'null',
-    headers: { 'access-control-allow-origin': 'http://localhost:3000', 'access-control-allow-credentials': 'true' },
   }));
+});
+
+test('login keeps the workspace return path and uses the same-origin Google endpoint', async ({ page }) => {
+  await page.route('**/api/auth?action=login*', route => route.fulfill({status:200,body:'login redirect'}));
+  await page.goto('/auth?next=%2Fsettings');
+  await page.getByRole('button',{name:'Continue with Google'}).click();
+  await expect(page).toHaveURL(/\/api\/auth\?action=login&next=%2Fsettings$/);
 });
 
 async function ready(page: Page) {

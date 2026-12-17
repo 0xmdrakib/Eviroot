@@ -9,42 +9,12 @@ import {
 import { decryptBundle } from '@eviroot/core';
 import {
   DEFAULT_ACCOUNT_LIMITS,
-  getNeonSession,
-  NeonSignInRequiredError,
+  getAccountSession,
+  SignInRequiredError,
   uploadImmutableBundle,
-} from './neon';
+} from './account';
 
-const base64 = z
-  .string()
-  .min(1)
-  .regex(/^[A-Za-z0-9+/]+={0,2}$/);
-const envelope = z
-  .object({
-    format: z.literal('aesrun/v1'),
-    workspaceId: z.uuid(),
-    runId: z.string().min(1).max(160),
-    createdAt: z.iso.datetime(),
-    kdf: z
-      .object({
-        name: z.literal('PBKDF2-SHA256'),
-        iterations: z.literal(310_000),
-        salt: base64.length(24),
-      })
-      .strict(),
-    wrappedKey: z
-      .object({ nonce: base64.length(16), ciphertext: base64.length(64) })
-      .strict(),
-    payload: z
-      .object({
-        nonce: base64.length(16),
-        ciphertext: base64,
-        digest: z.string().regex(/^[a-f0-9]{64}$/),
-        compressed: z.literal(true),
-      })
-      .strict(),
-  })
-  .strict();
-
+import {envelope} from './envelope';
 const runSchema = z.object({
   id: z.string().min(1).max(160),
   title: z.string().min(1).max(240),
@@ -78,8 +48,8 @@ export function privateBundleError(caught: unknown): Error {
 }
 
 export async function assertBundleAccount(ownerId: string): Promise<void> {
-  if ((await getNeonSession()).userId !== ownerId)
-    throw new NeonSignInRequiredError();
+  if ((await getAccountSession()).userId !== ownerId)
+    throw new SignInRequiredError();
 }
 
 export function validatePrivateBundle(value: unknown): EncryptedRunBundle {
@@ -116,7 +86,7 @@ export async function openPrivateBundle(
 
 export async function importPrivateBundle(value: unknown, passphrase: string) {
   // Check identity before decrypting, then save before exposing the run in memory.
-  const { userId } = await getNeonSession();
+  const { userId } = await getAccountSession();
   const bundle = validatePrivateBundle(value);
   const run = await openPrivateBundle(bundle, passphrase, userId);
   await uploadImmutableBundle(bundle, run, userId).catch((caught: unknown) => {

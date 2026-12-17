@@ -67,8 +67,7 @@ export default function PrivacyPage() {
             starts. Provider retention depends on the selected provider’s terms.
           </Section>
           <Section title="Service providers">
-            Authentication and database services are provided by Neon; Google
-            provides identity verification; Vercel hosts the application;
+            Google verifies your identity. Neon stores data and Vercel hosts the application.
             Cloudflare protects and routes the custom domain. Each provider
             processes data under its own terms.
           </Section>

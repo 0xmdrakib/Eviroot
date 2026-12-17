@@ -53,7 +53,7 @@ Research can begin with bounded web search or supplied public source links. Verd
 - TypeScript
 - Vinext and Vite
 - Tailwind CSS
-- Neon Auth and Postgres
+- Google OAuth and Neon Postgres
 - Vercel
 - Vitest and Playwright
 

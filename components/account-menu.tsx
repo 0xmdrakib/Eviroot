@@ -12,14 +12,13 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
-  getCurrentNeonUser,
+  getCurrentUser,
   getGoogleSignInHref,
-  getNeon,
-  signOutFromNeon,
-  subscribeToNeonSignOut,
-} from '@/lib/neon';
+  signOutAccount,
+  subscribeToSignOut,
+} from '@/lib/account';
 
-type AccountUser = Awaited<ReturnType<typeof getCurrentNeonUser>>;
+type AccountUser = Awaited<ReturnType<typeof getCurrentUser>>;
 
 export function AccountMenu({ compact = false }: { compact?: boolean }) {
   const pathname = usePathname();
@@ -34,21 +33,11 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
   useEffect(() => {
     let active = true;
     const refresh = () =>
-      void getCurrentNeonUser()
+      void getCurrentUser()
         .then((current) => active && setUser(current))
         .finally(() => active && setChecking(false));
     refresh();
-    const listener = getNeon()?.auth.onAuthStateChange?.(
-      (_event: unknown, session: any) => {
-        if (!active) return;
-        if (session?.user?.id) refresh();
-        else {
-          setUser(null);
-          setChecking(false);
-        }
-      },
-    ) as any;
-    const stopSignOutSync = subscribeToNeonSignOut(() => {
+    const stopSignOutSync = subscribeToSignOut(() => {
       setUser(null);
       setOpen(false);
       setChecking(false);
@@ -56,9 +45,6 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
     return () => {
       active = false;
       stopSignOutSync();
-      listener?.data?.subscription?.unsubscribe?.();
-      listener?.subscription?.unsubscribe?.();
-      listener?.unsubscribe?.();
     };
   }, []);
 
@@ -108,7 +94,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
     setSigningOut(true);
     setSignOutError('');
     try {
-      await signOutFromNeon();
+      await signOutAccount();
       setUser(null);
       setOpen(false);
       window.location.replace('/');

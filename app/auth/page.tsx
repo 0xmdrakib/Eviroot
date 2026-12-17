@@ -12,12 +12,11 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
-  getCurrentNeonUser,
-  getNeon,
+  getCurrentUser,
   signInWithGoogle,
-  signOutFromNeon,
-  subscribeToNeonSignOut,
-} from '@/lib/neon';
+  signOutAccount,
+  subscribeToSignOut,
+} from '@/lib/account';
 
 function GoogleMark() {
   return (
@@ -37,10 +36,10 @@ function GoogleMark() {
 
 export default function AuthPage() {
   const searchParams = useSearchParams();
-  const neon = getNeon();
+
   const next = useMemo(() => {
     const candidate = searchParams.get('next') ?? '/';
-    return candidate.startsWith('/') && !candidate.startsWith('//')
+    return candidate.startsWith('/') && !candidate.startsWith('//') && !([...candidate].some(c=>c.charCodeAt(0)<32||c==='\\'))
       ? candidate
       : '/';
   }, [searchParams]);
@@ -57,7 +56,7 @@ export default function AuthPage() {
   );
 
   useEffect(() => {
-    void getCurrentNeonUser()
+    void getCurrentUser()
       .then((current) =>
         setUser(current ? { email: current.email, name: current.name } : null),
       )
@@ -65,7 +64,7 @@ export default function AuthPage() {
   }, []);
 
   useEffect(
-    () => subscribeToNeonSignOut(() => setUser(null)),
+    () => subscribeToSignOut(() => setUser(null)),
     [],
   );
 
@@ -86,7 +85,7 @@ export default function AuthPage() {
     setBusy(true);
     setMessage('');
     try {
-      await signOutFromNeon();
+      await signOutAccount();
       setUser(null);
       setBusy(false);
     } catch (error) {
@@ -147,12 +146,7 @@ export default function AuthPage() {
             Your Google identity becomes the permanent owner key for quota,
             encrypted history, and hosted activity limits.
           </p>
-          {!neon ? (
-            <div className="mt-7 rounded-2xl border border-[#e5c66f] bg-[#fff8df] p-4 text-sm leading-6">
-              Google sign-in is waiting for the administrator to finish Neon
-              Auth configuration.
-            </div>
-          ) : checking ? (
+          {checking ? (
             <div className="mt-7 h-12 animate-pulse rounded-xl bg-[var(--muted)]" />
           ) : user ? (
             <div className="mt-7 rounded-2xl border bg-[#edf7f3] p-4">

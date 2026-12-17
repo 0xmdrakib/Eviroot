@@ -3,11 +3,11 @@ import { createEncryptedBundle, decryptBundleWithRecovery } from '@eviroot/core'
 import type { EncryptedRunBundle, RunRecord } from '@eviroot/contracts';
 
 const mocks = vi.hoisted(() => ({ session: vi.fn(), upload: vi.fn() }));
-vi.mock('../lib/neon', () => ({
+vi.mock('../lib/account', () => ({
   DEFAULT_ACCOUNT_LIMITS: { bundleBytes: 512 * 1024 },
-  getNeonSession: mocks.session,
+  getAccountSession: mocks.session,
   uploadImmutableBundle: mocks.upload,
-  NeonSignInRequiredError: class extends Error {},
+  SignInRequiredError: class extends Error {},
 }));
 import { importPrivateBundle, openPrivateBundle } from '../lib/private-bundles';
 
@@ -35,7 +35,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   mocks.session.mockResolvedValue({
     userId: 'account-a',
-    accessToken: 'fixture-token',
+
   });
   mocks.upload.mockResolvedValue(undefined);
 });
