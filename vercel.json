@@ -8,6 +8,14 @@
       "includeFiles": "dist/server/**",
       "maxDuration": 30
     },
+    "api/auth.ts": {
+      "includeFiles": "lib/**",
+      "maxDuration": 30
+    },
+    "api/storage.ts": {
+      "includeFiles": "{lib,packages}/**",
+      "maxDuration": 30
+    },
     "api/runner.ts": {
       "includeFiles": "{lib,packages}/**",
       "maxDuration": 300
