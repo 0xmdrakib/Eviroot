@@ -1,6 +1,5 @@
 .evLanding {
-  background:
-    radial-gradient(ellipse 55% 630px at 94% 7%, #ffe7d9, transparent), #fcf9f1;
+  background: #fcfaf4;
   color: #10231e;
   --secondary-text: #52615c;
   --rule: #deddd3;
@@ -8,7 +7,7 @@
   padding-top: var(--bar);
 }
 .evWrap {
-  width: min(1192px, 89%);
+  width: min(1232px, 90%);
   margin: auto;
 }
 .evLanding :is(a, button, summary) {
@@ -29,16 +28,14 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 20;
+  border-bottom: 1px solid transparent;
   transition:
-    background 0.22s,
-    box-shadow 0.22s;
+    background 0.2s,
+    border-color 0.2s;
 }
 .evHeader.pinned {
-  background: #fcf9f1f5;
-  backdrop-filter: blur(16px);
-  box-shadow:
-    0 1px #192c2317,
-    0 6px 24px #192c2308;
+  background: #fcfaf4;
+  border-color: var(--rule);
 }
 .evNav,
 .evNav nav,
@@ -104,12 +101,12 @@
 .evHero,
 .evSplit {
   display: grid;
-  grid-template-columns: 1.06fr 1fr;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
   align-items: center;
-  gap: 6%;
+  column-gap: clamp(30px, 5vw, 76px);
 }
 .evHero {
-  padding: clamp(70px, 8vw, 125px) 0;
+  padding: clamp(56px, min(6vw, 9vh), 100px) 0;
 }
 .evLabel,
 .traceHead,
@@ -151,12 +148,13 @@
   color: var(--secondary-text);
 }
 .evHero > div > p {
-  max-width: 480px;
+  max-width: 46ch;
+  text-wrap: pretty;
   font-size: clamp(17px, 1.4vw, 20px);
 }
 .evActions {
   margin-top: 34px;
-  gap: 25px;
+  gap: 20px;
   flex-wrap: wrap;
   font-size: 15px;
   font-weight: 600;
@@ -177,15 +175,8 @@
 }
 .trace {
   padding: clamp(20px, 2.5vw, 36px);
-  box-shadow:
-    0 28px 60px -28px #20322960,
-    inset 0 0 0 1px #ffffff14;
-  background-image:
-    radial-gradient(circle at 75% 10%, #31534670, transparent 65%),
-    radial-gradient(#ffffff10 1px, transparent 1px);
-  background-size:
-    auto,
-    17px 17px;
+  background-image: radial-gradient(#ffffff12 1px, transparent 1px);
+  background-size: 17px 17px;
 }
 .traceHead,
 .evDetails h3,
@@ -203,15 +194,15 @@
   font-size: clamp(23px, 2.15vw, 30px);
   letter-spacing: -0.035em;
   margin: 25px 0 12px;
-  max-width: 390px;
+  max-width: 22ch;
 }
 .wires {
   position: relative;
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  height: 145px;
-  padding: 0 9%;
+  height: clamp(108px, 10vw, 142px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
 }
 .wires > svg {
   position: absolute;
@@ -230,7 +221,9 @@
   width: 48px;
   height: 48px;
   border-radius: 15px;
-  box-shadow: 0 0 0 6px #12292290;
+  transition:
+    background 0.18s,
+    transform 0.18s;
 }
 .wires .current {
   background: #ff897e;
@@ -271,7 +264,7 @@
   min-height: 3.3em;
 }
 .evBlock {
-  padding: 80px 0;
+  padding: clamp(48px, 5.2vw, 78px) 0;
   border-top: 1px solid var(--rule);
   scroll-margin-top: var(--bar);
 }
@@ -289,10 +282,11 @@
 .evCards > a {
   border: 1px solid var(--rule);
   border-radius: 22px;
-  background: #fffdf8;
+  background: #fffefa;
 }
 .evCards > a:hover {
-  transform: translateY(-5px);
+  transform: translateY(-3px);
+  border-color: #abb8ae;
 }
 .evCards [role='img'] {
   border-radius: 21px 21px 0 0;
@@ -305,7 +299,7 @@
 }
 .evDetails h3 {
   font-size: clamp(21px, 2vw, 29px);
-  margin: 12px 0;
+  margin: 10px 0;
 }
 .evDetails p,
 .evSplit p {
@@ -393,19 +387,75 @@
   margin-top: 30px;
   padding-top: 22px;
 }
-@media (max-width: 980px) {
+@media (min-width: 760px) and (max-width: 1100px) {
+  .evWrap {
+    width: 92%;
+  }
+  .evHero,
+  .evSplit {
+    column-gap: 3.6vw;
+  }
+  .evHero {
+    padding: 52px 0;
+  }
+  .evHero > div > p {
+    font-size: 16px;
+  }
+  .evActions {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .evActions .evAction {
+    padding: 0 14px;
+    min-height: 48px;
+    font-size: 14px;
+  }
+  .evLanding h1 {
+    font-size: 6.2vw;
+    margin: 18px 0;
+  }
+  .trace {
+    padding: 20px;
+    border-radius: 22px;
+  }
+  .trace h2 {
+    margin: 18px 0 10px;
+  }
+  .finding {
+    padding: 14px;
+  }
+  .finding p {
+    font-size: 14px;
+  }
+  .evCards {
+    gap: 14px;
+  }
+  .evDetails {
+    padding: 18px 15px;
+  }
+  .evDetails h3 {
+    font-size: clamp(19px, 2.4vw, 25px);
+    gap: 4px;
+  }
+  .evDetails p,
+  .evSplit p {
+    font-size: 15px;
+  }
+  .evDetails small {
+    font-size: 11px;
+  }
+  .evSplit li {
+    gap: 14px;
+  }
+  .evSplit li + li {
+    margin-top: 22px;
+  }
+}
+@media (max-width: 759px) {
   .evHero,
   .evSplit {
     grid-template-columns: 1fr;
     gap: 40px;
-  }
-  .evHero {
-    padding: 58px 0;
-    max-width: 660px;
-    margin: auto;
-  }
-  .evLanding h1 {
-    font-size: clamp(44px, 9vw, 74px);
   }
   .evHero > div > p {
     max-width: 550px;
@@ -413,22 +463,6 @@
   .evCards {
     grid-template-columns: 1fr;
   }
-  .evCards > a {
-    display: grid;
-    grid-template-columns: 36% 1fr;
-    align-items: center;
-  }
-  .evCards [role='img'] {
-    border-radius: 21px;
-  }
-  .evBlock {
-    padding: 55px 0;
-  }
-  .evDetails h3 {
-    font-size: 26px;
-  }
-}
-@media (max-width: 700px) {
   .evLanding {
     --bar: 64px;
   }
@@ -468,11 +502,13 @@
     margin-left: auto;
   }
   .evHero {
-    padding: 46px 0;
-    gap: 32px;
+    max-width: 660px;
+    margin: auto;
+    padding: clamp(32px, 9vw, 50px) 0;
+    gap: 28px;
   }
   .evLanding h1 {
-    font-size: clamp(36px, 10.8vw, 68px);
+    font-size: clamp(39px, 12.5vw, 72px);
     margin: 19px 0;
   }
   .evActions {
@@ -494,7 +530,6 @@
   }
   .wires {
     height: 115px;
-    padding: 0 7%;
   }
   .wires span {
     width: 40px;
@@ -508,7 +543,7 @@
     padding: 14px;
   }
   .finding p {
-    min-height: 4.95em;
+    min-height: 3.3em;
     font-size: 14px;
   }
   .evBlock {
@@ -517,11 +552,9 @@
   .evCards {
     margin-top: 26px;
   }
-  .evCards > a {
-    display: block;
-  }
+
   .evDetails {
-    padding: 22px;
+    padding: 20px;
   }
   .evDetails h3 {
     font-size: 24px;
@@ -543,6 +576,83 @@
   }
 }
 .evHeader:has(#landing-toggle[aria-expanded='true']) {
-  background: #fcf9f1;
+  background: #fcfaf4;
   transition: none;
+}
+
+@media (min-width: 520px) and (max-width: 759px) {
+  .evCards > a {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    align-items: center;
+  }
+  .evCards [role='img'] {
+    border-radius: 20px;
+  }
+  .evDetails p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 519px) {
+  .evHero > div > p {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .evActions {
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .evActions .evAction {
+    padding: 0 12px;
+  }
+  .evDetails p,
+  .evSplit p {
+    font-size: 15px;
+  }
+  .evSplit li {
+    gap: 14px;
+  }
+  .evSplit li + li {
+    margin-top: 22px;
+  }
+  .evLanding summary {
+    font-size: 16px;
+  }
+  .evBlock h2,
+  .evEnd h2 {
+    font-size: clamp(30px, 8.5vw, 38px);
+  }
+  .evLanding footer {
+    padding-top: 30px;
+  }
+  .evLanding footer p {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 359px) {
+  .evActions {
+    gap: 4px;
+    justify-content: space-between;
+  }
+  .evActions a {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .evActions .evAction {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .evActions a:last-child svg {
+    display: none;
+  }
+  .evNav .evAction {
+    padding: 0 10px;
+  }
+}
+@media (max-height: 490px) and (max-width: 759px) {
+  #landing-menu:not([hidden]) {
+    display: flex;
+    justify-content: space-around;
+    padding-bottom: 0;
+  }
 }
