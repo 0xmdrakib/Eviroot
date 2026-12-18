@@ -38,7 +38,7 @@ export default function AuthPage() {
   const searchParams = useSearchParams();
 
   const next = useMemo(() => {
-    const candidate = searchParams.get('next') ?? '/';
+    const candidate = searchParams.get('next') ?? '/dashboard';
     return candidate.startsWith('/') && !candidate.startsWith('//') && !([...candidate].some(c=>c.charCodeAt(0)<32||c==='\\'))
       ? candidate
       : '/';

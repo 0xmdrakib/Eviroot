@@ -1,0 +1,548 @@
+.evLanding {
+  background:
+    radial-gradient(ellipse 55% 630px at 94% 7%, #ffe7d9, transparent), #fcf9f1;
+  color: #10231e;
+  --secondary-text: #52615c;
+  --rule: #deddd3;
+  --bar: 72px;
+  padding-top: var(--bar);
+}
+.evWrap {
+  width: min(1192px, 89%);
+  margin: auto;
+}
+.evLanding :is(a, button, summary) {
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.evLanding :is(a, button, summary):focus-visible {
+  outline: 3px solid #da5246;
+  outline-offset: 3px;
+}
+.evLanding :is(a, summary) svg {
+  flex: none;
+}
+.evHeader {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  transition:
+    background 0.22s,
+    box-shadow 0.22s;
+}
+.evHeader.pinned {
+  background: #fcf9f1f5;
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 1px #192c2317,
+    0 6px 24px #192c2308;
+}
+.evNav,
+.evNav nav,
+.evLanding footer > div,
+.evLanding footer a,
+.evActions,
+.evActions a,
+.evAction,
+.evEnd,
+.evEnd p,
+.evLabel,
+.traceHead,
+.traceHead span,
+.evDetails h3,
+.evLanding summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.evNav {
+  height: var(--bar);
+  justify-content: space-between;
+}
+.evNav nav,
+.evLanding footer > div {
+  gap: 32px;
+  font-size: 15px;
+  font-weight: 550;
+}
+.evNav nav a,
+.evLanding footer a,
+.evBrand {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.evBrand img {
+  width: 124px;
+}
+.evLanding nav a:hover,
+.evLanding footer a:hover,
+.evActions a:last-child:hover {
+  color: #ad382d;
+}
+.evLanding .evAction {
+  justify-content: center;
+  background: var(--ink);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 19px;
+  border-radius: 12px;
+}
+.evLanding .evAction:hover {
+  background: #264c40;
+  transform: translateY(-2px);
+}
+#landing-toggle,
+#landing-menu {
+  display: none;
+}
+.evHero,
+.evSplit {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+.evHero {
+  padding: clamp(70px, 8vw, 125px) 0;
+}
+.evLabel,
+.traceHead,
+.evDetails small {
+  font:
+    600 12px/1.45 ui-monospace,
+    Consolas,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.evLabel:before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: var(--coral);
+  border-radius: 2px;
+}
+.evLanding h1,
+.evLanding h2,
+.evLanding h3 {
+  letter-spacing: -0.052em;
+  font-weight: 650;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.evLanding h1 {
+  font-size: clamp(50px, 6.05vw, 82px);
+  line-height: 1.02;
+  margin: 24px 0;
+}
+.evLanding em {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  color: #be4639;
+}
+.evLanding p {
+  line-height: 1.65;
+  color: var(--secondary-text);
+}
+.evHero > div > p {
+  max-width: 480px;
+  font-size: clamp(17px, 1.4vw, 20px);
+}
+.evActions {
+  margin-top: 34px;
+  gap: 25px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: 600;
+}
+.evActions a {
+  min-height: 48px;
+}
+.evActions .evAction,
+.evEnd .evAction {
+  min-height: 54px;
+  padding: 0 23px;
+}
+.trace,
+.evEnd {
+  background: #112922;
+  color: #fffaf0;
+  border-radius: 28px;
+}
+.trace {
+  padding: clamp(20px, 2.5vw, 36px);
+  box-shadow:
+    0 28px 60px -28px #20322960,
+    inset 0 0 0 1px #ffffff14;
+  background-image:
+    radial-gradient(circle at 75% 10%, #31534670, transparent 65%),
+    radial-gradient(#ffffff10 1px, transparent 1px);
+  background-size:
+    auto,
+    17px 17px;
+}
+.traceHead,
+.evDetails h3,
+.evLanding summary,
+.evEnd {
+  justify-content: space-between;
+}
+.traceHead {
+  color: #c1d9ce;
+}
+.traceHead svg {
+  color: #ff887c;
+}
+.trace h2 {
+  font-size: clamp(23px, 2.15vw, 30px);
+  letter-spacing: -0.035em;
+  margin: 25px 0 12px;
+  max-width: 390px;
+}
+.wires {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 145px;
+  padding: 0 9%;
+}
+.wires > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 1.7;
+}
+.wires span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #214238;
+  border: 1px solid #6a877d;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  box-shadow: 0 0 0 6px #12292290;
+}
+.wires .current {
+  background: #ff897e;
+  border-color: #ffab9e;
+  color: #16261f;
+  transform: scale(1.14);
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 8px 0 18px;
+}
+.choices button {
+  min-height: 46px;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 550;
+  color: #c1d2ca;
+  border-bottom: 2px solid #ffffff23;
+}
+.choices button:hover {
+  background: #ffffff0c;
+}
+.choices [aria-pressed='true'] {
+  border-color: #ff897e;
+  color: #fff;
+}
+.finding {
+  padding: 16px 19px;
+  border-radius: 15px;
+  background: #ffffff0d;
+  border: 1px solid #ffffff19;
+}
+.finding p {
+  font-size: 15px;
+  color: #d1ded9;
+  margin-top: 4px;
+  min-height: 3.3em;
+}
+.evBlock {
+  padding: 80px 0;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: var(--bar);
+}
+.evBlock h2,
+.evEnd h2 {
+  font-size: clamp(34px, 3.7vw, 51px);
+  margin: 16px 0;
+}
+.evCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+.evCards > a {
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  background: #fffdf8;
+}
+.evCards > a:hover {
+  transform: translateY(-5px);
+}
+.evCards [role='img'] {
+  border-radius: 21px 21px 0 0;
+}
+.evDetails {
+  padding: clamp(17px, 2vw, 30px);
+}
+.evDetails small {
+  color: #59665f;
+}
+.evDetails h3 {
+  font-size: clamp(21px, 2vw, 29px);
+  margin: 12px 0;
+}
+.evDetails p,
+.evSplit p {
+  font-size: 16px;
+}
+.evSplit {
+  align-items: start;
+}
+.evSplit li {
+  display: flex;
+  gap: 20px;
+}
+.evSplit li span {
+  background: #ffded6;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font: 600 15px monospace;
+}
+.evSplit li:nth-child(2) span {
+  background: #e6ddfa;
+}
+.evSplit li:last-child span {
+  background: #cfe9e0;
+}
+.evSplit li + li {
+  margin-top: 32px;
+}
+.evSplit h3 {
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+.evLanding details {
+  border-bottom: 1px solid var(--rule);
+}
+.evLanding summary {
+  min-height: 64px;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  padding: 14px 0;
+  list-style: none;
+}
+.evLanding summary::-webkit-details-marker {
+  display: none;
+}
+.evLanding details[open] svg {
+  transform: rotate(180deg);
+}
+.evLanding details p {
+  margin: 0 0 22px;
+}
+.evEnd {
+  padding: clamp(30px, 5vw, 70px);
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.evEnd h2 {
+  margin-top: 0;
+}
+.evEnd p {
+  color: #ccddd6;
+}
+.evEnd .evAction {
+  background: #ff887c;
+  color: var(--ink);
+}
+.evEnd .evAction:hover {
+  background: #ffa495;
+}
+.evLanding footer {
+  padding: 52px 0 24px;
+}
+.evLanding footer .evBrand {
+  margin-right: auto;
+}
+.evLanding footer p {
+  text-align: center;
+  font-size: 13px;
+  border-top: 1px solid var(--rule);
+  margin-top: 30px;
+  padding-top: 22px;
+}
+@media (max-width: 980px) {
+  .evHero,
+  .evSplit {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .evHero {
+    padding: 58px 0;
+    max-width: 660px;
+    margin: auto;
+  }
+  .evLanding h1 {
+    font-size: clamp(44px, 9vw, 74px);
+  }
+  .evHero > div > p {
+    max-width: 550px;
+  }
+  .evCards {
+    grid-template-columns: 1fr;
+  }
+  .evCards > a {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    align-items: center;
+  }
+  .evCards [role='img'] {
+    border-radius: 21px;
+  }
+  .evBlock {
+    padding: 55px 0;
+  }
+  .evDetails h3 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 700px) {
+  .evLanding {
+    --bar: 64px;
+  }
+  .evWrap {
+    width: 90%;
+  }
+  .evNav nav {
+    display: none;
+  }
+  #landing-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+  #landing-menu:not([hidden]) {
+    display: grid;
+    padding: 0 5% 14px;
+  }
+  #landing-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-top: 1px solid var(--rule);
+    font-weight: 600;
+  }
+  .evBrand img {
+    width: clamp(88px, 27vw, 116px);
+  }
+  .evNav {
+    gap: 4px;
+  }
+  .evNav .evAction {
+    font-size: 14px;
+    padding: 0 12px;
+    gap: 5px;
+    margin-left: auto;
+  }
+  .evHero {
+    padding: 46px 0;
+    gap: 32px;
+  }
+  .evLanding h1 {
+    font-size: clamp(36px, 10.8vw, 68px);
+    margin: 19px 0;
+  }
+  .evActions {
+    gap: 14px;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+  .evActions a {
+    gap: 6px;
+  }
+  .evActions .evAction {
+    font-size: 14px;
+    padding: 0 14px;
+    min-height: 48px;
+  }
+  .trace {
+    padding: 20px 16px;
+    border-radius: 21px;
+  }
+  .wires {
+    height: 115px;
+    padding: 0 7%;
+  }
+  .wires span {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .choices button {
+    font-size: 13px;
+  }
+  .finding {
+    padding: 14px;
+  }
+  .finding p {
+    min-height: 4.95em;
+    font-size: 14px;
+  }
+  .evBlock {
+    padding: 44px 0;
+  }
+  .evCards {
+    margin-top: 26px;
+  }
+  .evCards > a {
+    display: block;
+  }
+  .evDetails {
+    padding: 22px;
+  }
+  .evDetails h3 {
+    font-size: 24px;
+  }
+  .evSplit {
+    gap: 18px;
+  }
+  .evEnd {
+    padding: 28px 20px;
+  }
+  .evLanding footer > div {
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    justify-content: center;
+  }
+  .evLanding footer .evBrand {
+    width: 100%;
+    justify-content: center;
+  }
+}
+.evHeader:has(#landing-toggle[aria-expanded='true']) {
+  background: #fcf9f1;
+  transition: none;
+}

@@ -22,8 +22,8 @@ async function ready(page: Page) {
 
 test('workspace is English-only and exposes the hosted primary flow', async ({ page }) => {
   await page.route('**/api/runner', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 'ready', mode: 'hosted', configured: true, model: 'gpt-5.6-sol' }) }));
-  await page.goto('/'); await ready(page);
-  await expect(page).toHaveURL(/\/$/);
+  await page.goto('/dashboard'); await ready(page);
+  await expect(page).toHaveURL(/dashboard$/);
   await expect(page).toHaveTitle('Eviroot');
   await expect(page.getByRole('link', { name: 'Eviroot home' }).filter({ visible: true }).first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Login' }).filter({ visible: true })).toBeVisible();
@@ -37,7 +37,7 @@ test('workspace is English-only and exposes the hosted primary flow', async ({ p
 
 test('navigation reaches every primary module', async ({ page, isMobile }) => {
   await page.route('**/api/runner', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 'ready', mode: 'hosted', configured: true, model: 'gpt-5.6-sol' }) }));
-  await page.goto('/'); await ready(page);
+  await page.goto('/dashboard'); await ready(page);
   const openModule = async (name: string) => {
     if (isMobile) {
       await page.getByRole('button', { name: 'Open navigation' }).click();
@@ -53,7 +53,7 @@ test('navigation reaches every primary module', async ({ page, isMobile }) => {
 test('mobile navigation has a 44px touch target and opens on-screen', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'mobile viewport only');
   await page.route('**/api/runner', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 'ready', mode: 'hosted', configured: true, model: 'gpt-5.6-sol' }) }));
-  await page.goto('/'); await ready(page);
+  await page.goto('/dashboard'); await ready(page);
   const menu = page.getByRole('button', { name: 'Open navigation' });
   expect((await menu.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   await menu.click();
@@ -64,7 +64,7 @@ test('primary routes fit the mobile viewport and keep the footer centered', asyn
   test.skip(!isMobile, 'mobile viewport only');
   await page.route('**/api/runner', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 'ready', mode: 'hosted', configured: true, model: 'gpt-5.6-sol' }) }));
 
-  for (const route of ['/', '/recorder', '/memory', '/jury/new', '/reports', '/settings']) {
+  for (const route of ['/dashboard', '/recorder', '/memory', '/jury/new', '/reports', '/settings']) {
     await page.goto(route);
     await ready(page);
 
@@ -149,4 +149,23 @@ test('hosted member workflow covers Jury, replay, encryption, and merge', async 
   await expect(page).toHaveURL(/\/auth\?next=%2Frecorder$/);
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await rm(exportDirectory, { recursive: true, force: true });
+});
+test('landing shows the example and links sign-in to the dashboard', async ({ page, isMobile }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Review', exact: true }).click();
+  await expect(page.getByText('Date unresolved')).toBeVisible();
+  if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByRole('link', { name: 'FAQ', exact: true }).click();
+  await expect(page).toHaveURL(/#faq$/);
+  await expect(page.locator('header')).toHaveClass(/pinned/);
+  await page.getByRole('link', { name: 'Sign in', exact: true }).click();
+  await expect(page).toHaveURL(/auth\?next=%2Fdashboard$/);
+});
+
+test('signed-in visitors can go straight to the dashboard', async ({ page }) => {
+  await page.route('**/api/auth?action=session', route => route.fulfill({json: {id:'a'.repeat(64),name:'Demo'}}));
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Dashboard', exact: true }).click();
+  await expect(page).toHaveURL(/dashboard$/);
+  await ready(page);
 });

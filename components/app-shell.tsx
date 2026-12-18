@@ -19,7 +19,7 @@ import { Button } from '@/components/ui/button';
 import { AccountMenu } from './account-menu';
 import { useStudio } from './studio-provider';
 
-const items = [{ href: '/', key: 'workspace', icon: Activity }, { href: '/recorder', key: 'recorder', icon: FileCheck2 }, { href: '/memory', key: 'memory', icon: GitCompareArrows }, { href: '/jury/new', key: 'jury', icon: FlaskConical }, { href: '/reports', key: 'reports', icon: ShieldCheck }, { href: '/settings', key: 'settings', icon: Settings }] as const;
+const items = [{ href: '/dashboard', key: 'workspace', icon: Activity }, { href: '/recorder', key: 'recorder', icon: FileCheck2 }, { href: '/memory', key: 'memory', icon: GitCompareArrows }, { href: '/jury/new', key: 'jury', icon: FlaskConical }, { href: '/reports', key: 'reports', icon: ShieldCheck }, { href: '/settings', key: 'settings', icon: Settings }] as const;
 const labels = { workspace: 'Workspace', recorder: 'Flight Recorder', memory: 'MemoryMerge', jury: 'Research Jury', reports: 'Reports', settings: 'Settings' } as const;
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -32,7 +32,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     {open && <button className="fixed inset-0 z-40 bg-black/25 lg:hidden" aria-label="Close navigation overlay" onClick={() => setOpen(false)} />}
     <aside className={`fixed inset-y-0 left-0 z-50 flex w-[min(86vw,272px)] flex-col border-r bg-[#f8f1e6] p-5 transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
       <div className="mb-10 flex items-center justify-between"><Brand /><Button className="size-11 lg:hidden" variant="ghost" size="icon" aria-label="Close navigation" onClick={() => setOpen(false)}><X /></Button></div>
-      <nav className="space-y-1" aria-label="Primary navigation">{items.map(({ href, key, icon: Icon }) => { const active = href === '/' ? pathname === '/' : pathname.startsWith(href.split('/').slice(0, 2).join('/')); return <Link key={href} href={href} onClick={() => setOpen(false)} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition ${active ? 'bg-[var(--ink)] !text-[#fffaf0] shadow-md' : 'text-[var(--muted-ink)] hover:bg-white/70 hover:text-[var(--ink)]'}`}><Icon size={18} strokeWidth={2.2} />{labels[key]}</Link>; })}</nav>
+      <nav className="space-y-1" aria-label="Primary navigation">{items.map(({ href, key, icon: Icon }) => { const active = pathname.startsWith(href.split('/').slice(0, 2).join('/')); return <Link key={href} href={href} onClick={() => setOpen(false)} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition ${active ? 'bg-[var(--ink)] !text-[#fffaf0] shadow-md' : 'text-[var(--muted-ink)] hover:bg-white/70 hover:text-[var(--ink)]'}`}><Icon size={18} strokeWidth={2.2} />{labels[key]}</Link>; })}</nav>
       <div className="mt-auto"><Link href="/jury/new" className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--coral)] px-4 text-sm font-extrabold text-[var(--ink)] shadow-[0_8px_0_#d84a3c] transition hover:-translate-y-0.5"><Plus size={18} />New run</Link>
       </div>
     </aside>
